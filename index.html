@@ -138,6 +138,7 @@ h1{font-family:var(--f-serif); font-weight:300; font-size:clamp(28px,5.6vw,50px)
 (function(){
   /* 2026-12-03 20:00 Pacific (PST, UTC-8) */
   var UNLOCK = Date.UTC(2026, 11, 4, 4, 0, 0);
+  var GIFT = 'https://xuanyang19.github.io/xuanandshoufa/';
   var $ = function(id){ return document.getElementById(id); };
   function pad(n){ return (n < 10 ? '0' : '') + n; }
 
@@ -152,18 +153,17 @@ h1{font-family:var(--f-serif); font-weight:300; font-size:clamp(28px,5.6vw,50px)
     $('cs').textContent = pad(s % 60);
   }
 
-  function freshUrl(){ return location.pathname + '?v=' + Date.now(); }
+  function freshUrl(){ return GIFT; }
+  var already = Date.now() >= UNLOCK;
   function arrive(){
     if(arrived) return; arrived = true;
     clearInterval(timer);
     $('count').hidden = true;
     $('title').textContent = '礼物到了。';
-    $('sub').textContent = '还没打开的话，过几分钟再点一下。';
+    $('sub').textContent = '正在打开……没有自动跳转的话，点下面的按钮。';
     $('openBtn').hidden = false;
     $('env').classList.add('open');
-    var tried = false;
-    try { tried = sessionStorage.getItem('sx-tried') === '1'; sessionStorage.setItem('sx-tried', '1'); } catch(e){}
-    if(!tried) setTimeout(function(){ location.replace(freshUrl()); }, 2600);
+    setTimeout(function(){ location.replace(freshUrl()); }, already ? 600 : 2600);
   }
   $('openBtn').addEventListener('click', function(){ location.replace(freshUrl()); });
 
