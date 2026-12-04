@@ -11,25 +11,25 @@
 <meta property="og:image" content="https://xuanandshoufa.github.io/og.png">
 <meta property="og:url" content="https://xuanandshoufa.github.io/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#FBF5F3">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23B4445F'/%3E%3Ctext x='32' y='41' font-family='Georgia,serif' font-style='italic' font-size='26' fill='%23FBEFF2' text-anchor='middle'%3ES%26amp;X%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#F1F4EF">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%239E3B2E'/%3E%3Ctext x='32' y='41' font-family='Georgia,serif' font-style='italic' font-size='26' fill='%23F6E7D8' text-anchor='middle'%3ES%26amp;X%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&family=DM+Mono:wght@400&family=Noto+Serif+SC:wght@300;400&display=swap">
 <style>
 :root{
-  --paper:#FBF5F3; --paper-2:#F4E8E5; --ink:#2B2236; --ink-2:#6E6278; --ink-3:#A497AB; --hair:#EBDCD9;
-  --moss:#B4445F; --env:#F2E1DE; --env-front:#F8EBE8; --env-flap:#ECD3CF; --env-line:#E0C6C2;
-  --wax:#B4445F; --wax-hi:#D46F89; --wax-ink:#FBEFF2; --shadow:rgba(58,28,48,.16);
+  --paper:#F1F4EF; --paper-2:#E4EBE2; --ink:#15211B; --ink-2:#56655C; --ink-3:#8C998F; --hair:#CFD9CD;
+  --moss:#4A7255; --env:#D7E1D4; --env-front:#E4EBE1; --env-flap:#CCD9CA; --env-line:#B9C8B8;
+  --wax:#9E3B2E; --wax-hi:#C2584A; --wax-ink:#F6E7D8; --shadow:rgba(28,46,34,.16);
   --f-latin:"Bodoni Moda","Didot","Bodoni 72",Georgia,serif;
   --f-serif:"Noto Serif SC","Songti SC","STSong","SimSun",serif;
   --f-mono:"DM Mono",ui-monospace,"SFMono-Regular",Menlo,"PingFang SC","Microsoft YaHei",monospace;
   --ease:cubic-bezier(.22,.7,.18,1);
 }
 @media (prefers-color-scheme:dark){:root{
-  --paper:#17121C; --paper-2:#1F1825; --ink:#F2E9EF; --ink-2:#BCA9BA; --ink-3:#85758A; --hair:#352A3D;
-  --moss:#E68AA1; --env:#2A2030; --env-front:#31263A; --env-flap:#251C2B; --env-line:#3E3147;
-  --wax:#C2506E; --wax-hi:#E07A94; --shadow:rgba(0,0,0,.5);
+  --paper:#0E1511; --paper-2:#131C16; --ink:#E2E9E2; --ink-2:#9BA89F; --ink-3:#67746B; --hair:#25312A;
+  --moss:#8FB898; --env:#1E2A23; --env-front:#25322A; --env-flap:#1A251F; --env-line:#33433A;
+  --wax:#A9473A; --wax-hi:#C7604F; --shadow:rgba(0,0,0,.5);
 }}
 *{box-sizing:border-box; margin:0; padding:0}
 [hidden]{display:none !important}
@@ -189,7 +189,7 @@ h1{font-family:var(--f-serif); font-weight:300; font-size:clamp(28px,5.6vw,50px)
   function size(){ W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0); }
   size(); addEventListener('resize', size);
   var dark = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches;
-  var COLS = dark ? ['rgba(230,138,161,.32)','rgba(167,207,197,.26)','rgba(242,233,239,.16)'] : ['rgba(180,68,95,.20)','rgba(127,183,167,.26)','rgba(226,180,120,.26)'];
+  var COLS = dark ? ['rgba(143,184,152,.35)','rgba(199,96,79,.30)','rgba(226,233,226,.18)'] : ['rgba(74,114,85,.22)','rgba(158,59,46,.18)','rgba(201,180,140,.30)'];
   var N = Math.round(Math.min(26, W / 40));
   for(var i = 0; i < N; i++) P.push({x: Math.random() * W, y: Math.random() * H, r: 2 + Math.random() * 3.5, vy: 6 + Math.random() * 12, ph: Math.random() * 6.28, sw: 10 + Math.random() * 18, c: COLS[i % COLS.length], rot: Math.random() * 6.28});
   var last = performance.now();
