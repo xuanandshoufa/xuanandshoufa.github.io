@@ -26,11 +26,7 @@
   --f-mono:"DM Mono",ui-monospace,"SFMono-Regular",Menlo,"PingFang SC","Microsoft YaHei",monospace;
   --ease:cubic-bezier(.22,.7,.18,1);
 }
-@media (prefers-color-scheme:dark){:root{
-  --paper:#0E1511; --paper-2:#131C16; --ink:#E2E9E2; --ink-2:#9BA89F; --ink-3:#67746B; --hair:#25312A;
-  --moss:#8FB898; --env:#1E2A23; --env-front:#25322A; --env-flap:#1A251F; --env-line:#33433A;
-  --wax:#A9473A; --wax-hi:#C7604F; --shadow:rgba(0,0,0,.5);
-}}
+:root{color-scheme:light}
 *{box-sizing:border-box; margin:0; padding:0}
 [hidden]{display:none !important}
 html,body{height:100%}
@@ -188,8 +184,7 @@ h1{font-family:var(--f-serif); font-weight:300; font-size:clamp(28px,5.6vw,50px)
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   function size(){ W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0); }
   size(); addEventListener('resize', size);
-  var dark = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches;
-  var COLS = dark ? ['rgba(143,184,152,.35)','rgba(199,96,79,.30)','rgba(226,233,226,.18)'] : ['rgba(74,114,85,.22)','rgba(158,59,46,.18)','rgba(201,180,140,.30)'];
+    var COLS = ['rgba(74,114,85,.22)','rgba(158,59,46,.18)','rgba(201,180,140,.30)'];
   var N = Math.round(Math.min(26, W / 40));
   for(var i = 0; i < N; i++) P.push({x: Math.random() * W, y: Math.random() * H, r: 2 + Math.random() * 3.5, vy: 6 + Math.random() * 12, ph: Math.random() * 6.28, sw: 10 + Math.random() * 18, c: COLS[i % COLS.length], rot: Math.random() * 6.28});
   var last = performance.now();
